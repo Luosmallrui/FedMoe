@@ -1,0 +1,292 @@
+./run.sh
+Device: cuda
+GPU: NVIDIA GeForce RTX 4090 D
+Config: {'num_rounds': 50, 'local_epochs': 3, 'samples_per_client': 500, 'lr': 0.0002, 'batch_size': 32, 'num_experts': 4, 'rank': 8, 'top_k': 2, 'max_length': 128, 'mu': 0.01, 'lambda_prox': 0.0, 'ema_alpha': 1.0, 'seed': 42}
+
+=== Loading datasets ===
+Loading sst2...
+  Client 0: sst2, 500 samples
+  Client 4: sst2, 500 samples
+  sst2 val: 500 samples
+Loading mnli...
+  Client 1: mnli, 500 samples
+  Client 5: mnli, 500 samples
+  mnli val: 500 samples
+Loading qqp...
+  Client 2: qqp, 500 samples
+  Client 6: qqp, 500 samples
+  qqp val: 500 samples
+Loading qnli...
+  Client 3: qnli, 500 samples
+  Client 7: qnli, 500 samples
+  qnli val: 500 samples
+Tokenizing...
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-base and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+============================================================
+>>> [OURS v3] Local Router + Local Head + Expert-wise Agg (no prox, no EMA)
+============================================================
+  R  0 | Avg: 0.4943 | Worst: 0.3480 | Usage: [5761. 7329. 5937. 4973.]
+        d0:0.522 | d1:0.355 | d2:0.596 | d3:0.504
+  R  5 | Avg: 0.7253 | Worst: 0.4540 | Usage: [5108. 6962. 6964. 4966.]
+        d0:0.856 | d1:0.493 | d2:0.774 | d3:0.778
+  R 10 | Avg: 0.7443 | Worst: 0.5540 | Usage: [4942. 7216. 6700. 5142.]
+        d0:0.873 | d1:0.578 | d2:0.782 | d3:0.744
+  R 15 | Avg: 0.7268 | Worst: 0.5140 | Usage: [4875. 7085. 6750. 5290.]
+        d0:0.865 | d1:0.549 | d2:0.746 | d3:0.747
+  R 20 | Avg: 0.7258 | Worst: 0.5380 | Usage: [5042. 7090. 6634. 5234.]
+        d0:0.866 | d1:0.556 | d2:0.724 | d3:0.757
+  R 25 | Avg: 0.7260 | Worst: 0.5460 | Usage: [5178. 7114. 6547. 5160.]
+        d0:0.860 | d1:0.554 | d2:0.746 | d3:0.744
+  R 30 | Avg: 0.7318 | Worst: 0.5280 | Usage: [5169. 6927. 6643. 5262.]
+        d0:0.857 | d1:0.549 | d2:0.760 | d3:0.761
+  R 35 | Avg: 0.7323 | Worst: 0.5320 | Usage: [5268. 7126. 6569. 5037.]
+        d0:0.866 | d1:0.547 | d2:0.756 | d3:0.760
+  R 40 | Avg: 0.7360 | Worst: 0.5520 | Usage: [5214. 7268. 6503. 5015.]
+        d0:0.856 | d1:0.568 | d2:0.757 | d3:0.763
+  R 45 | Avg: 0.7330 | Worst: 0.5280 | Usage: [5194. 7167. 6557. 5082.]
+        d0:0.876 | d1:0.559 | d2:0.747 | d3:0.750
+  R 49 | Avg: 0.7268 | Worst: 0.5420 | Usage: [5287. 7101. 6483. 5129.]
+        d0:0.855 | d1:0.549 | d2:0.752 | d3:0.751
+  [OURS v3] Best: 0.7443 | Final: 0.7268 | Worst: 0.5420 | AvgLast5: 0.7286 | Time: 3779s
+
+============================================================
+>>> [BASELINE] FedAvg + MoE LoRA
+============================================================
+  R  0 | Avg: 0.4820 | Worst: 0.3460 | d0:0.486 | d1:0.346 | d2:0.598 | d3:0.498
+  R  5 | Avg: 0.6400 | Worst: 0.4180 | d0:0.868 | d1:0.418 | d2:0.588 | d3:0.686
+  R 10 | Avg: 0.6690 | Worst: 0.4820 | d0:0.860 | d1:0.482 | d2:0.616 | d3:0.718
+  R 15 | Avg: 0.6955 | Worst: 0.5640 | d0:0.864 | d1:0.564 | d2:0.618 | d3:0.736
+  R 20 | Avg: 0.7105 | Worst: 0.6120 | d0:0.866 | d1:0.612 | d2:0.616 | d3:0.748
+  R 25 | Avg: 0.7315 | Worst: 0.6300 | d0:0.854 | d1:0.630 | d2:0.676 | d3:0.766
+  R 30 | Avg: 0.7415 | Worst: 0.6360 | d0:0.874 | d1:0.636 | d2:0.702 | d3:0.754
+  R 35 | Avg: 0.7510 | Worst: 0.6460 | d0:0.872 | d1:0.646 | d2:0.710 | d3:0.776
+  R 40 | Avg: 0.7525 | Worst: 0.6620 | d0:0.852 | d1:0.662 | d2:0.714 | d3:0.782
+  R 45 | Avg: 0.7430 | Worst: 0.6500 | d0:0.846 | d1:0.650 | d2:0.700 | d3:0.776
+  R 49 | Avg: 0.7460 | Worst: 0.6500 | d0:0.852 | d1:0.650 | d2:0.694 | d3:0.788
+  [FedAvg+MoE] Best: 0.7560 | Final: 0.7460 | Time: 3067s
+
+============================================================
+>>> [BASELINE] FedAvg + Single LoRA
+============================================================
+  R  0 | Avg: 0.5050 | Worst: 0.3580 | d0:0.562 | d1:0.358 | d2:0.598 | d3:0.502
+  R  5 | Avg: 0.6140 | Worst: 0.4100 | d0:0.870 | d1:0.410 | d2:0.650 | d3:0.526
+  R 10 | Avg: 0.6500 | Worst: 0.5220 | d0:0.870 | d1:0.522 | d2:0.544 | d3:0.664
+  R 15 | Avg: 0.6725 | Worst: 0.5340 | d0:0.882 | d1:0.576 | d2:0.534 | d3:0.698
+  R 20 | Avg: 0.6820 | Worst: 0.5500 | d0:0.872 | d1:0.586 | d2:0.550 | d3:0.720
+  R 25 | Avg: 0.6965 | Worst: 0.5940 | d0:0.872 | d1:0.594 | d2:0.600 | d3:0.720
+  R 30 | Avg: 0.6990 | Worst: 0.6040 | d0:0.874 | d1:0.604 | d2:0.610 | d3:0.708
+  R 35 | Avg: 0.7050 | Worst: 0.6080 | d0:0.894 | d1:0.608 | d2:0.618 | d3:0.700
+  R 40 | Avg: 0.7050 | Worst: 0.6000 | d0:0.880 | d1:0.600 | d2:0.606 | d3:0.734
+  R 45 | Avg: 0.7120 | Worst: 0.6000 | d0:0.894 | d1:0.600 | d2:0.630 | d3:0.724
+  R 49 | Avg: 0.7155 | Worst: 0.6000 | d0:0.886 | d1:0.600 | d2:0.614 | d3:0.762
+  [FedAvg+LoRA] Best: 0.7195 | Final: 0.7155 | Time: 1083s
+
+============================================================
+>>> [BASELINE] FedProx + LoRA (mu=0.01)
+============================================================
+  R  0 | Avg: 0.5040 | Worst: 0.3480 | d0:0.572 | d1:0.348 | d2:0.598 | d3:0.498
+  R  5 | Avg: 0.5665 | Worst: 0.3820 | d0:0.820 | d1:0.382 | d2:0.496 | d3:0.568
+  R 10 | Avg: 0.6060 | Worst: 0.4400 | d0:0.830 | d1:0.524 | d2:0.440 | d3:0.630
+  R 15 | Avg: 0.6240 | Worst: 0.4140 | d0:0.796 | d1:0.598 | d2:0.414 | d3:0.688
+  R 20 | Avg: 0.6400 | Worst: 0.4620 | d0:0.814 | d1:0.616 | d2:0.462 | d3:0.668
+  R 25 | Avg: 0.6690 | Worst: 0.4560 | d0:0.826 | d1:0.656 | d2:0.456 | d3:0.738
+  R 30 | Avg: 0.6890 | Worst: 0.5120 | d0:0.844 | d1:0.664 | d2:0.512 | d3:0.736
+  R 35 | Avg: 0.6970 | Worst: 0.5320 | d0:0.844 | d1:0.662 | d2:0.532 | d3:0.750
+  R 40 | Avg: 0.6915 | Worst: 0.5240 | d0:0.838 | d1:0.670 | d2:0.524 | d3:0.734
+  R 45 | Avg: 0.6955 | Worst: 0.5300 | d0:0.856 | d1:0.668 | d2:0.530 | d3:0.728
+  R 49 | Avg: 0.7060 | Worst: 0.5680 | d0:0.858 | d1:0.674 | d2:0.568 | d3:0.724
+  [FedProx] Best: 0.7125 | Final: 0.7060 | Time: 1272s
+
+============================================================
+RESULTS SUMMARY (v3: prox=0.0, ema=1.0)
+============================================================
+  Ours v3                        Best: 0.7443  Final: 0.7268  Worst: 0.5420  Last5: 0.7286
+  FedAvg+MoE                     Best: 0.7560  Final: 0.7460  Worst: 0.6500  Last5: 0.7461
+  FedAvg+LoRA                    Best: 0.7195  Final: 0.7155  Worst: 0.6000  Last5: 0.7147
+  FedProx+LoRA                   Best: 0.7125  Final: 0.7060  Worst: 0.5680  Last5: 0.7030
+  Ours vs FedAvg+MoE: -1.18%
+  Ours vs FedAvg+LoRA: +2.47%
+  Ours vs FedProx+LoRA: +3.18%
+
+Saved to results/fix_v3_20260401_205022.json
+Device: cuda
+GPU: NVIDIA GeForce RTX 4090 D
+Config: {'num_rounds': 50, 'local_epochs': 3, 'samples_per_client': 500, 'lr': 0.0002, 'batch_size': 32, 'num_experts': 4, 'rank': 8, 'top_k': 2, 'max_length': 128, 'mu': 0.01, 'lambda_prox': 0.0001, 'ema_alpha': 0.3, 'seed': 42}
+
+=== Loading datasets ===
+Loading sst2...
+  Client 0: sst2, 500 samples
+  Client 4: sst2, 500 samples
+  sst2 val: 500 samples
+Loading mnli...
+  Client 1: mnli, 500 samples
+  Client 5: mnli, 500 samples
+  mnli val: 500 samples
+Loading qqp...
+  Client 2: qqp, 500 samples
+  Client 6: qqp, 500 samples
+  qqp val: 500 samples
+Loading qnli...
+  Client 3: qnli, 500 samples
+  Client 7: qnli, 500 samples
+  qnli val: 500 samples
+Tokenizing...
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-base and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+============================================================
+>>> [OURS v3] Local Router + Local Head + Expert-wise Agg (prox=0.0001 + ema=0.3)
+============================================================
+  R  0 | Avg: 0.4988 | Worst: 0.3500 | Usage: [5663. 6880. 5822. 5635.]
+        d0:0.546 | d1:0.350 | d2:0.596 | d3:0.503
+  R  5 | Avg: 0.5800 | Worst: 0.3300 | Usage: [6350. 6908. 5262. 5480.]
+        d0:0.774 | d1:0.353 | d2:0.597 | d3:0.596
+  R 10 | Avg: 0.7115 | Worst: 0.4620 | Usage: [6284. 6789. 5258. 5670.]
+        d0:0.864 | d1:0.470 | d2:0.764 | d3:0.748
+  R 15 | Avg: 0.7298 | Worst: 0.4800 | Usage: [6039. 6946. 5256. 5759.]
+        d0:0.868 | d1:0.500 | d2:0.791 | d3:0.760
+  R 20 | Avg: 0.7223 | Worst: 0.4840 | Usage: [6234. 6967. 5218. 5581.]
+        d0:0.859 | d1:0.487 | d2:0.777 | d3:0.766
+  R 25 | Avg: 0.7168 | Worst: 0.4860 | Usage: [6184. 6904. 5166. 5746.]
+        d0:0.854 | d1:0.487 | d2:0.754 | d3:0.772
+  R 30 | Avg: 0.7118 | Worst: 0.4760 | Usage: [6314. 6945. 4992. 5750.]
+        d0:0.848 | d1:0.484 | d2:0.744 | d3:0.771
+  R 35 | Avg: 0.7110 | Worst: 0.4680 | Usage: [6327. 6890. 5138. 5645.]
+        d0:0.860 | d1:0.483 | d2:0.737 | d3:0.764
+  R 40 | Avg: 0.7090 | Worst: 0.4680 | Usage: [6459. 6920. 5020. 5600.]
+        d0:0.850 | d1:0.482 | d2:0.737 | d3:0.767
+  R 45 | Avg: 0.7100 | Worst: 0.4680 | Usage: [6451. 6872. 5086. 5591.]
+        d0:0.850 | d1:0.489 | d2:0.740 | d3:0.761
+  R 49 | Avg: 0.7060 | Worst: 0.4640 | Usage: [6325. 6899. 5079. 5696.]
+        d0:0.841 | d1:0.478 | d2:0.746 | d3:0.759
+  [OURS v3] Best: 0.7308 | Final: 0.7060 | Worst: 0.4640 | AvgLast5: 0.7092 | Time: 3921s
+
+============================================================
+>>> [BASELINE] FedAvg + MoE LoRA
+============================================================
+  R  0 | Avg: 0.4855 | Worst: 0.3600 | d0:0.490 | d1:0.360 | d2:0.596 | d3:0.496
+  R  5 | Avg: 0.5840 | Worst: 0.4200 | d0:0.808 | d1:0.420 | d2:0.476 | d3:0.632
+  R 10 | Avg: 0.6495 | Worst: 0.5120 | d0:0.834 | d1:0.512 | d2:0.534 | d3:0.718
+  R 15 | Avg: 0.6830 | Worst: 0.5460 | d0:0.866 | d1:0.546 | d2:0.646 | d3:0.674
+  R 20 | Avg: 0.7055 | Worst: 0.6200 | d0:0.842 | d1:0.620 | d2:0.646 | d3:0.714
+  R 25 | Avg: 0.7030 | Worst: 0.6220 | d0:0.824 | d1:0.622 | d2:0.634 | d3:0.732
+  R 30 | Avg: 0.7030 | Worst: 0.6280 | d0:0.822 | d1:0.628 | d2:0.632 | d3:0.730
+  R 35 | Avg: 0.7095 | Worst: 0.6240 | d0:0.828 | d1:0.644 | d2:0.624 | d3:0.742
+  R 40 | Avg: 0.7340 | Worst: 0.6560 | d0:0.864 | d1:0.656 | d2:0.688 | d3:0.728
+  R 45 | Avg: 0.7000 | Worst: 0.6040 | d0:0.826 | d1:0.634 | d2:0.604 | d3:0.736
+  R 49 | Avg: 0.7305 | Worst: 0.6460 | d0:0.864 | d1:0.646 | d2:0.678 | d3:0.734
+  [FedAvg+MoE] Best: 0.7340 | Final: 0.7305 | Time: 2961s
+
+============================================================
+>>> [BASELINE] FedAvg + Single LoRA
+============================================================
+  R  0 | Avg: 0.4880 | Worst: 0.3500 | d0:0.516 | d1:0.350 | d2:0.570 | d3:0.516
+  R  5 | Avg: 0.5795 | Worst: 0.4120 | d0:0.692 | d1:0.412 | d2:0.520 | d3:0.694
+  R 10 | Avg: 0.6145 | Worst: 0.4320 | d0:0.806 | d1:0.432 | d2:0.502 | d3:0.718
+  R 15 | Avg: 0.6450 | Worst: 0.4520 | d0:0.886 | d1:0.452 | d2:0.534 | d3:0.708
+  R 20 | Avg: 0.6685 | Worst: 0.5160 | d0:0.870 | d1:0.516 | d2:0.544 | d3:0.744
+  R 25 | Avg: 0.6855 | Worst: 0.5380 | d0:0.880 | d1:0.538 | d2:0.594 | d3:0.730
+  R 30 | Avg: 0.6895 | Worst: 0.5420 | d0:0.886 | d1:0.542 | d2:0.608 | d3:0.722
+  R 35 | Avg: 0.6960 | Worst: 0.5560 | d0:0.886 | d1:0.556 | d2:0.624 | d3:0.718
+  R 40 | Avg: 0.7000 | Worst: 0.5580 | d0:0.876 | d1:0.558 | d2:0.644 | d3:0.722
+  R 45 | Avg: 0.7060 | Worst: 0.5920 | d0:0.864 | d1:0.592 | d2:0.618 | d3:0.750
+  R 49 | Avg: 0.7100 | Worst: 0.5760 | d0:0.872 | d1:0.576 | d2:0.652 | d3:0.740
+  [FedAvg+LoRA] Best: 0.7120 | Final: 0.7100 | Time: 1084s
+
+============================================================
+>>> [BASELINE] FedProx + LoRA (mu=0.01)
+============================================================
+R  0 | Avg: 0.4795 | Worst: 0.3500 | d0:0.560 | d1:0.350 | d2:0.524 | d3:0.484
+  R  5 | Avg: 0.6060 | Worst: 0.4300 | d0:0.832 | d1:0.430 | d2:0.486 | d3:0.676
+  R 10 | Avg: 0.6490 | Worst: 0.4800 | d0:0.876 | d1:0.480 | d2:0.524 | d3:0.716
+  R 15 | Avg: 0.6635 | Worst: 0.5300 | d0:0.866 | d1:0.536 | d2:0.530 | d3:0.722
+  R 20 | Avg: 0.6730 | Worst: 0.5220 | d0:0.862 | d1:0.560 | d2:0.522 | d3:0.748
+  R 25 | Avg: 0.6920 | Worst: 0.5420 | d0:0.870 | d1:0.594 | d2:0.542 | d3:0.762
+  R 30 | Avg: 0.7045 | Worst: 0.5860 | d0:0.868 | d1:0.620 | d2:0.586 | d3:0.744
+  R 35 | Avg: 0.7035 | Worst: 0.6040 | d0:0.868 | d1:0.620 | d2:0.604 | d3:0.722
+  R 40 | Avg: 0.7145 | Worst: 0.6160 | d0:0.862 | d1:0.616 | d2:0.640 | d3:0.740
+  R 45 | Avg: 0.7215 | Worst: 0.6220 | d0:0.866 | d1:0.652 | d2:0.622 | d3:0.746
+  R 49 | Avg: 0.7215 | Worst: 0.6180 | d0:0.858 | d1:0.618 | d2:0.652 | d3:0.758
+  [FedProx] Best: 0.7250 | Final: 0.7215 | Time: 1264s
+============================================================
+RESULTS SUMMARY (v3: prox=0.0001, ema=0.3)
+============================================================
+  Ours v3                        Best: 0.7308  Final: 0.7060  Worst: 0.4640  Last5: 0.7092
+  FedAvg+MoE                     Best: 0.7340  Final: 0.7305  Worst: 0.6460  Last5: 0.7158
+  FedAvg+LoRA                    Best: 0.7120  Final: 0.7100  Worst: 0.5760  Last5: 0.7083
+  FedProx+LoRA                   Best: 0.7250  Final: 0.7215  Worst: 0.6180  Last5: 0.7198
+  Ours vs FedAvg+MoE: -0.33%
+  Ours vs FedAvg+LoRA: +1.87%
+  Ours vs FedProx+LoRA: +0.57%
+
+Saved to results/fix_v3_20260401_232601.json
+Device: cuda
+GPU: NVIDIA GeForce RTX 4090 D
+Config: {'num_rounds': 50, 'local_epochs': 3, 'samples_per_client': 500, 'lr': 0.0002, 'batch_size': 32, 'num_experts': 4, 'rank': 8, 'top_k': 2, 'max_length': 128, 'mu': 0.01, 'lambda_prox': 0.0005, 'ema_alpha': 0.5, 'seed': 42}
+
+=== Loading datasets ===
+Loading sst2...
+  Client 0: sst2, 500 samples
+  Client 4: sst2, 500 samples
+  sst2 val: 500 samples
+Loading mnli...
+  Client 1: mnli, 500 samples
+  Client 5: mnli, 500 samples
+  mnli val: 500 samples
+Loading qqp...
+  Client 2: qqp, 500 samples
+  Client 6: qqp, 500 samples
+  qqp val: 500 samples
+Loading qnli...
+  Client 3: qnli, 500 samples
+  Client 7: qnli, 500 samples
+  qnli val: 500 samples
+Tokenizing...
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-base and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+============================================================
+>>> [OURS v3] Local Router + Local Head + Expert-wise Agg (prox=0.0005 + ema=0.5)
+============================================================
+  R  0 | Avg: 0.4860 | Worst: 0.3620 | Usage: [7611. 5520. 5215. 5655.]
+        d0:0.488 | d1:0.362 | d2:0.596 | d3:0.498
+  R  5 | Avg: 0.6890 | Worst: 0.3880 | Usage: [7524. 5370. 5243. 5863.]
+        d0:0.874 | d1:0.407 | d2:0.770 | d3:0.705
+  R 10 | Avg: 0.7370 | Worst: 0.4880 | Usage: [7878. 5501. 5300. 5321.]
+        d0:0.888 | d1:0.497 | d2:0.792 | d3:0.771
+  R 15 | Avg: 0.7243 | Worst: 0.5120 | Usage: [7992. 5521. 5149. 5337.]
+        d0:0.867 | d1:0.515 | d2:0.768 | d3:0.747
+  R 20 | Avg: 0.7183 | Worst: 0.5020 | Usage: [7852. 5757. 5167. 5224.]
+        d0:0.869 | d1:0.525 | d2:0.747 | d3:0.732
+  R 25 | Avg: 0.7205 | Worst: 0.5360 | Usage: [7729. 5791. 5392. 5088.]
+        d0:0.864 | d1:0.550 | d2:0.745 | d3:0.723
+  R 30 | Avg: 0.7203 | Worst: 0.5260 | Usage: [7870. 5697. 5405. 5028.]
+        d0:0.867 | d1:0.539 | d2:0.747 | d3:0.728
+  R 35 | Avg: 0.7180 | Worst: 0.5240 | Usage: [7704. 5785. 5432. 5080.]
+        d0:0.868 | d1:0.530 | d2:0.749 | d3:0.725
+ R 40 | Avg: 0.7203 | Worst: 0.5340 | Usage: [7692. 5753. 5348. 5208.]
+        d0:0.869 | d1:0.541 | d2:0.744 | d3:0.727
+  R 45 | Avg: 0.7163 | Worst: 0.5180 | Usage: [7678. 5864. 5260. 5199.]
+        d0:0.865 | d1:0.533 | d2:0.749 | d3:0.718
+  R 49 | Avg: 0.7178 | Worst: 0.5120 | Usage: [7435. 5975. 5604. 4985.]
+        d0:0.856 | d1:0.534 | d2:0.757 | d3:0.724
+  [OURS v3] Best: 0.7370 | Final: 0.7178 | Worst: 0.5120 | AvgLast5: 0.7170 | Time: 3546s
+
+
+============================================================
+>>> [BASELINE] FedAvg + MoE LoRA
+============================================================
+  R  0 | Avg: 0.4840 | Worst: 0.3540 | d0:0.488 | d1:0.354 | d2:0.596 | d3:0.498
+  R  5 | Avg: 0.5890 | Worst: 0.4180 | d0:0.832 | d1:0.418 | d2:0.466 | d3:0.640
+  R 10 | Avg: 0.6330 | Worst: 0.4400 | d0:0.850 | d1:0.538 | d2:0.440 | d3:0.704
+  R 15 | Avg: 0.6705 | Worst: 0.4980 | d0:0.868 | d1:0.606 | d2:0.498 | d3:0.710
+  R 20 | Avg: 0.6970 | Worst: 0.5640 | d0:0.846 | d1:0.638 | d2:0.564 | d3:0.740
+  R 25 | Avg: 0.7040 | Worst: 0.6060 | d0:0.804 | d1:0.670 | d2:0.606 | d3:0.736
+  R 30 | Avg: 0.7240 | Worst: 0.6520 | d0:0.836 | d1:0.652 | d2:0.672 | d3:0.736
+  R 35 | Avg: 0.7340 | Worst: 0.6440 | d0:0.868 | d1:0.644 | d2:0.682 | d3:0.742
+  R 40 | Avg: 0.7390 | Worst: 0.6760 | d0:0.856 | d1:0.676 | d2:0.676 | d3:0.748
+  R 45 | Avg: 0.7275 | Worst: 0.5960 | d0:0.880 | d1:0.596 | d2:0.670 | d3:0.764
+  R 49 | Avg: 0.7305 | Worst: 0.6280 | d0:0.876 | d1:0.628 | d2:0.656 | d3:0.762
+ [FedAvg+LoRA] Best: 0.7305 | Final: 0.7305 | Time: 1080s
